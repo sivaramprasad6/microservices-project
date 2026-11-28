@@ -14,7 +14,7 @@ pipeline {
         stage('verify Deployment') {
             steps {
                 withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'EKS-1', contextName: '', credentialsId: 'k8-token', namespace: 'webapp', serverUrl: 'https://A564A1FFFF066C1E0CFE30C5B9D21907.gr7.us-east-1.eks.amazonaws.com']]) {
-                    sh "kubectl get svc -n webapps"
+                    sh "kubectl get svc -n webapp"
                 }
             }
         }
